@@ -1,0 +1,34 @@
+# docker-compose.yaml
+version: '3'
+
+services:
+  hook:
+    image: gcr.io/k8s-prow/hook:v20240724-1d2e3a9f14
+    command:
+      - --config-path=/etc/prow/config.yaml
+      - --plugin-config=/etc/prow/plugins.yaml
+      - --dry-run=false
+    volumes:
+      - ./config.yaml:/etc/prow/config.yaml:ro
+      - ./plugins.yaml:/etc/prow/plugins.yaml:ro
+    ports:
+      - "8888:8888"
+
+  deck:
+    image: gcr.io/k8s-prow/deck:v20240724-1d2e3a9f14
+    command:
+      - --config-path=/etc/prow/config.yaml
+      - --plugin-config=/etc/prow/plugins.yaml
+    volumes:
+      - ./config.yaml:/etc/prow/config.yaml:ro
+      - ./plugins.yaml:/etc/prow/plugins.yaml:ro
+    ports:
+      - "8080:8080"
+
+  tide:
+    image: gcr.io/k8s-prow/tide:v20240724-1d2e3a9f14
+    command:
+      - --config-path=/etc/prow/config.yaml
+    volumes:
+      - ./config.yaml:/etc/prow/config.yaml:ro
+

@@ -1,0 +1,10 @@
+# plugins.yaml
+plugins:
+  "my-org/my-repo":
+    - trigger
+    - approve
+    - lgtm
+    - assign
+    - config-updater
+    - label
+    - help
